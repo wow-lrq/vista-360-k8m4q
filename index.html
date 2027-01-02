@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
+<head><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyMTNmMzYiLz48ZyBzdHJva2U9IiNlNmVlZGMiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTAgMzAgMzIgMTIgNTQgMzBNMTYgMjd2MjNoMzJWMjciLz48cGF0aCBkPSJNMjcgNTBWMzRoMTB2MTYiIHN0cm9rZT0iI2Y0Yzk4NyIvPjwvZz48L3N2Zz4=">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="referrer" content="no-referrer">
@@ -42,7 +42,7 @@ svg{width:98px;color:#f5dfb7;vertical-align:middle}
  const read=async(f)=>{
    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),47000)
    try {
-     const response=await fetch('./media/'+f+'.bin?v=32',{credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal})
+     const response=await fetch('./media/'+f+'.bin?v=32a',{credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal})
      if(!response.ok)throw new Error('network')
      const sealed=new Uint8Array(await response.arrayBuffer())
      return await crypto.subtle.decrypt({name:'AES-GCM',iv:sealed.slice(0,12),additionalData:new TextEncoder().encode(f)},key,sealed.subarray(12))
