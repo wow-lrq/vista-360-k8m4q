@@ -42,7 +42,7 @@ svg{width:98px;color:#f5dfb7;vertical-align:middle}
  const read=async(f)=>{
    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),47000)
    try {
-     const response=await fetch('./media/'+f+'.bin?v=32a',{credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal})
+     const response=await fetch('./media/'+f+'.bin?v=34',{credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal})
      if(!response.ok)throw new Error('network')
      const sealed=new Uint8Array(await response.arrayBuffer())
      return await crypto.subtle.decrypt({name:'AES-GCM',iv:sealed.slice(0,12),additionalData:new TextEncoder().encode(f)},key,sealed.subarray(12))
