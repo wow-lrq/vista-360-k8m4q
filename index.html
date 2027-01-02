@@ -40,9 +40,9 @@ svg{width:98px;color:#f5dfb7;vertical-align:middle}
  const raw=Uint8Array.from(atob(token[1].replace(/-/g,'+').replace(/_/g,'/')+'='),ch=>ch.charCodeAt(0))
  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
  const read=async(f)=>{
-   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),22000)
+   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),47000)
    try {
-     const response=await fetch('./media/'+f+'.bin?v=31',{credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal})
+     const response=await fetch('./media/'+f+'.bin?v=32',{credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal})
      if(!response.ok)throw new Error('network')
      const sealed=new Uint8Array(await response.arrayBuffer())
      return await crypto.subtle.decrypt({name:'AES-GCM',iv:sealed.slice(0,12),additionalData:new TextEncoder().encode(f)},key,sealed.subarray(12))
